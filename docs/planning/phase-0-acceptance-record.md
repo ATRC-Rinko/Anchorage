@@ -2,7 +2,7 @@
 
 - 阶段门：G0（本地基线自检；远程 CI 首次运行待补，须在 G1 前完成）
 - 日期：2026-12-30
-- 被测提交：`01c3d562ffbcbaf5adebfa85f531a945f7d0539b`（本记录随后以单独提交加入）
+- 被测提交：`e207d4d32709d4a707e63ce26fc765a10526152a`（本记录随后以单独提交加入）
 - 所用配置文件：`config/framecore.toml`、`config/framecore.debug.toml`（未使用任何环境变量开关）
 - 环境：Microsoft Windows NT 10.0.26300.0；`x86_64-pc-windows-msvc`；rustc 1.100.0；Cargo 1.100.0；Git 2.51.2.windows.1
 - 构建：测试使用默认 test profile；Phase 0 不声明性能指标
