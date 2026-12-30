@@ -1,0 +1,16 @@
+[package]
+name = "framecore-core"
+description = "FrameCore shared data model, identifiers and canonical tick time primitives"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,19 @@
+# FrameCore effective configuration.
+#
+# Runtime and debug behavior is configured ONLY from TOML files like this one.
+# Do not add environment-variable overrides (see docs/adr/0002-file-based-configuration.md).
+schema_version = 1
+
+[logging]
+level = "info"                 # error | warn | info | debug | trace
+file = "logs/framecore.log"    # relative to the process working directory
+
+[runtime]
+renderer_backend = "auto"      # auto | vulkan | direct3d12 | opengl | metal
+target_fps = 60
+vsync = true
+
+[debug]
+enabled = false
+show_frame_stats = false
+show_safe_areas = false

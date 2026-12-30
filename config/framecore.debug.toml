@@ -1,0 +1,19 @@
+# FrameCore debug profile.
+#
+# Opt in explicitly; never selected by an environment variable:
+#   framecore --config config/framecore.debug.toml <command> ...
+schema_version = 1
+
+[logging]
+level = "debug"
+file = "logs/framecore.debug.log"
+
+[runtime]
+renderer_backend = "auto"
+target_fps = 60
+vsync = false
+
+[debug]
+enabled = true
+show_frame_stats = true
+show_safe_areas = true
