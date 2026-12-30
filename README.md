@@ -11,6 +11,7 @@ FrameCore 是面向 Galgame / 视觉小说 / 互动叙事的帧驱动创作与�
 | [总体技术设计](framecore-galgame-engine-design.md) | 原始设计方案（v1.0） |
 | [任务图](docs/planning/task-graph.md) | Phase 0–6 的任务依赖、阶段门、待决策项 |
 | [各阶段验收成果](docs/planning/acceptance-criteria.md) | 每个阶段的交付物、可验证的验收条目与阈值 |
+| [Phase 0 本地验收记录](docs/planning/phase-0-acceptance-record.md) | 已执行命令、结果、配置门禁检查与待办 |
 | [ADR-0001](docs/adr/0001-project-foundation.md) | 工作区、时间模型与数据模型基线决策 |
 | [ADR-0002](docs/adr/0002-file-based-configuration.md) | 配置只从 TOML 文件读取，不使用环境变量 |
 

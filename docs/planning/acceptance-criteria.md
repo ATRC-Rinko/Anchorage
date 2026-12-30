@@ -23,7 +23,7 @@
 | --- | --- | --- | --- |
 | A0.1 | 任务图完整、可读、可追踪 | 审查 `task-graph.md`：每个任务有唯一 ID、直接前置、产物、验收映射；Phase 1–6 依赖无悬空引用；阶段门包含 G0–G5、G6a、G6b；D1–D6 决策项含最晚关闭时间 | 通过（人工审查，2026-12-30） |
 | A0.2 | 验收基线覆盖全部阶段且可验证 | 审查本文件：每个阶段有目标、交付物、全部为阻断项的验收条目、验证方式与阈值、非目标；Phase 1–6 的验收项都能在任务图中找到至少一个产物任务 | 通过（人工审查，2026-12-30） |
-| A0.3 | 工作区在本地可通过质量门禁 | 在初始化环境（rustc 1.100.0，Windows MSVC）依次运行 `cargo fmt --all --check`、`cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`、`cargo test --workspace --locked`，全部退出码 0；原始输出归档 | 通过（本地，见提交说明） |
+| A0.3 | 工作区在本地可通过质量门禁 | 在初始化环境（rustc 1.100.0，Windows MSVC）依次运行 `cargo fmt --all --check`、`cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`、`cargo test --workspace --locked`，全部退出码 0；原始输出归档 | 通过（本地，记录见 [phase-0-acceptance-record.md](./phase-0-acceptance-record.md)） |
 | A0.4 | 配置从文件读取，无环境变量配置 | `framecore-config` 成功加载 `config/framecore.toml` 并校验；`framecore --config config/framecore.toml config show` 输出有效配置；`framecore --config config/framecore.debug.toml config show` 显示 `debug.enabled: true`（调试只通过换配置文件开启）；非法 `target_fps`、非法枚举值、未知字段的测试返回明确错误；代码检索确认没有运行时环境变量读取；ADR-0002 记录规则 | 通过（本地） |
 | A0.5 | 核心模型 v0 与 CLI 可用，范围表述诚实 | `framecore --config config/framecore.toml check examples/hello/project.json` 退出码 0 并输出工程摘要；对非法示例返回非 0 与定位信息；模型单元测试覆盖时间换算、非法时间基、重复 ID、越界 Clip、错误轨道类型、未知资源、危险路径与 JSON 往返；README 明确列出未实现项 | 通过（本地） |
 | A0.6 | Git 与 CI 基线建立 | `main` 分支存在基线提交且工作树干净；`.gitignore`、`.gitattributes`、`.editorconfig`、`rustfmt.toml`、`.github/workflows/ci.yml` 存在；CI 工作流语法/内容审查通过。**远程 CI 首次运行在仓库推送后补录，必须在 G1 前归档** | 本地通过；远程首跑待办 |
