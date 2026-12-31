@@ -1,7 +1,7 @@
 # FrameCore 任务图
 
 > 基线：设计文档 v1.0（2026-12-30）；规划版本 1.0；配套验收清单见 [acceptance-criteria.md](./acceptance-criteria.md)。
-> 状态快照：Phase 0 已完成本地基线；Phase 1–6 尚未开始。远程 CI 首次运行需在仓库推送后补证据。
+> 状态快照：Phase 0 已完成本地基线；**Phase 1 T1.1–T1.9 已全部完成本地实现与验证（D1/D2/D5 已关闭，G1 待远程 CI 首跑证据与正式验收）**；Phase 2–6 尚未开始。远程 CI 首次运行需在仓库推送后补证据。
 
 ## 1. 怎么读这份任务图
 
@@ -57,11 +57,11 @@ flowchart TB
 
 | 编号 | 决策 | 最晚关闭时间 | 建议/说明 |
 | --- | --- | --- | --- |
-| D1 | Phase 1 的 GPU 后端策略：自研多后端，或先用统一抽象（如 wgpu）验证再按平台替换/扩展 | T1.7 开始前 | 先冻结 RenderBackend 契约与色彩/混合语义；实现选型写入 ADR。任何选择都不得让业务层直接依赖图形 API |
-| D2 | Qt 6 获取方式、许可、支持版本与部署方式 | T1.8 开始前 | 当前初始化环境未检测到 Qt 安装；先安装/获取并记录许可结论，再做最小预览壳 |
+| D1 | Phase 1 的 GPU 后端策略：自研多后端，或先用统一抽象（如 wgpu）验证再按平台替换/扩展 | T1.7 开始前（接口边界已由 ADR-0003 §6 冻结） | 先冻结 RenderBackend 契约与色彩/混合语义；实现选型写入 ADR。任何选择都不得让业务层直接依赖图形 API | 已关闭：ADR-0004 选择 wgpu 26.0.1；ADR-0005 冻结色彩/混合语义 |
+| D2 | Qt 6 获取方式、许可、支持版本与部署方式 | T1.8 开始前 | 当前初始化环境未检测到 Qt 安装；先安装/获取并记录许可结论，再做最小预览壳 | 已关闭：ADR-0006 采用 PySide6 6.8.3 wheel（Qt 6.8 LTS, LGPLv3）+ 进程级 Editor Bridge |
 | D3 | Live2D SDK 授权、版本、平台与再分发条件 | T4.7 开始前 | 未获得合法 SDK 与测试模型前，G4 不允许声称完成 Live2D；适配层不得泄漏厂商类型 |
 | D4 | Python 嵌入策略（版本、打包体积、支持的操作系统/架构与受限模块） | T5.3 开始前 | 设计已要求 Lua/Python 脚本定位；不改变脚本定位，只决定嵌入与分发方式 |
-| D5 | 参考硬件配置 R1、最低配置与性能验收口径 | T1.9 基准采集前（性能阈值最终冻结） | 记录 CPU/GPU/内存/存储/OS/驱动；G2/G4/G6 的所有帧率/时延阈值都在 R1 上按 Release 构建测量 |
+| D5 | 参考硬件配置 R1、最低配置与性能验收口径 | T1.9 基准采集前（性能阈值最终冻结） | 记录 CPU/GPU/内存/存储/OS/驱动；G2/G4/G6 的所有帧率/时延阈值都在 R1 上按 Release 构建测量 | 已关闭：ADR-0007 冻结 R1 = Windows 11 / Ryzen 9 9950X3D / RTX 5080 (Vulkan) / 32GB / 970 EVO Plus |
 | D6 | 桌面端最低 OS 版本/架构，以及主机目标顺序与资源投入 | T6.1 开始前；主机目标在 T6.5 前确认 | 与 X3 的开发者资格、Qt/图形后端支持范围一起评估 |
 
 ## 3. Phase 0 · 工程奠基
@@ -107,15 +107,15 @@ flowchart LR
 
 | ID | 任务 | 直接前置 | 产物 | 验收映射 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| T1.1 | 冻结 schema v1、时间/关键帧/动画混合/音频时钟契约（关闭 D1 的接口部分） | G0 | ADR（时间语义、关键帧边界、属性覆盖规则、时钟接口）；schema v1 文档 | A1.1、A1.4 | 待开始 |
-| T1.2 | 完善 Project/StoryGraph/StoryNode/FrameSequence/Frame/Track/Clip 模型、校验与 v0→v1 迁移 | T1.1 | schema v1 代码、校验器、迁移测试、示例工程 | A1.2、A1.8 | 待开始 |
-| T1.3 | 帧调度器与 Frame 播放状态机；播放、暂停、逐帧、seek、退出触发器（时间/等待输入/信号）与确定性日志 | T1.2 | `framecore-runtime` 调度器、状态机、事件日志、单元/回放测试 | A1.6 | 待开始 |
-| T1.4 | 资源索引与加载 v0：逻辑 ID/路径校验、内容哈希、异步预取、缺失资源诊断与回退 | T1.2 | `framecore-asset` v0、资源缓存、错误诊断、测试 | A1.2、A1.8 | 待开始 |
-| T1.5 | 资源绑定求值与动画采样：层级/z 序、Step/Linear/Ease*/CubicBezier、属性冲突策略 | T1.2 | 采样器、绑定解析、值表/黄金测试 | A1.2–A1.4 | 待开始 |
-| T1.6 | 文本轨道最小闭环：按 tick 逐字输出、Unicode/CJK 正确性、Hidden→Typing→Completed→Leaving 状态 | T1.3 | 文本运行时、状态机、与渲染的文本输入接口 | A1.5 | 待开始 |
-| T1.7 | 2D GPU 渲染 v0：RenderBackend 抽象、精灵批处理、文本渲染、线性/sRGB 与预乘 alpha 约定、测试截图通道 | T1.3、T1.4、T1.5；D1 已关闭 | 渲染抽象、首个桌面后端、色彩/混合 ADR、渲染测试 | A1.2–A1.4、A1.7 | 待开始 |
-| T1.8 | 最小预览壳（Qt 6 + Editor Bridge）：加载运行时、播放/暂停/逐帧/拖动位置；Debug 覆盖层读取配置文件 | T1.6、T1.7；D2 已关闭 | 预览程序、Bridge v0、`config/editor.toml` 与运行配置接入、交互测试 | A1.7 | 待开始 |
-| T1.9 | 真实素材验收样本、黄金逻辑快照、GPU 像素黄金测试（R1）、基线采集与 G1 验收记录 | T1.7、T1.8；D5 已关闭 | 验收 demo、测试与基准报告、G1 证据包 | A1.9 | 待开始 |
+| T1.1 | 冻结 schema v1、时间/关键帧/动画混合/音频时钟契约（关闭 D1 的接口部分） | G0 | ADR（时间语义、关键帧边界、属性覆盖规则、时钟接口）；schema v1 文档 | A1.1、A1.4 | 已完成（本地） |
+| T1.2 | 完善 Project/StoryGraph/StoryNode/FrameSequence/Frame/Track/Clip 模型、校验与 v0→v1 迁移 | T1.1 | schema v1 代码、校验器、迁移测试、示例工程 | A1.2、A1.8 | 已完成（本地） |
+| T1.3 | 帧调度器与 Frame 播放状态机；播放、暂停、逐帧、seek、退出触发器（时间/等待输入/信号）与确定性日志 | T1.2 | `framecore-runtime` 调度器、状态机、事件日志、单元/回放测试 | A1.6 | 已完成（本地） |
+| T1.4 | 资源索引与加载 v0：逻辑 ID/路径校验、内容哈希、异步预取、缺失资源诊断与回退 | T1.2 | `framecore-asset` v0、资源缓存、错误诊断、测试 | A1.2、A1.8 | 已完成（本地） |
+| T1.5 | 资源绑定求值与动画采样：层级/z 序、Step/Linear/Ease*/CubicBezier、属性冲突策略 | T1.2 | 采样器、绑定解析、值表/黄金测试 | A1.2–A1.4 | 已完成（本地） |
+| T1.6 | 文本轨道最小闭环：按 tick 逐字输出、Unicode/CJK 正确性、Hidden→Typing→Completed→Leaving 状态 | T1.3 | 文本运行时、状态机、与渲染的文本输入接口 | A1.5 | 已完成（本地） |
+| T1.7 | 2D GPU 渲染 v0：RenderBackend 抽象、精灵批处理、文本渲染、线性/sRGB 与预乘 alpha 约定、测试截图通道 | T1.3、T1.4、T1.5；D1 已关闭 | 渲染抽象、首个桌面后端、色彩/混合 ADR、渲染测试 | A1.2–A1.4、A1.7 | 已完成（本地 headless wgpu） |
+| T1.8 | 最小预览壳（Qt 6 + Editor Bridge）：加载运行时、播放/暂停/逐帧/拖动位置；Debug 覆盖层读取配置文件 | T1.6、T1.7；D2 已关闭 | 预览程序、Bridge v0、`config/editor.toml` 与运行配置接入、交互测试 | A1.7 | 已完成（本地） |
+| T1.9 | 真实素材验收样本、黄金逻辑快照、GPU 像素黄金测试（R1）、基线采集与 G1 验收记录 | T1.7、T1.8；D5 已关闭 | 验收 demo、测试与基准报告、G1 证据包 | A1.9 | 已完成（本地）；G1 待远程 CI 证据与正式验收 |
 
 ## 5. Phase 2 · 专业时间轴编辑器
 
@@ -298,6 +298,7 @@ flowchart LR
 ## 10. 当前状态与建议起手顺序
 
 - Phase 0 已落地：任务图、验收清单、Rust 工作区、`framecore-core` 模型 v0、`framecore-config` 配置文件加载、`framecore` CLI、示例 `examples/hello/project.json`、ADR-0001/0002、仓库规范、CI 配置与初始 Git 提交（远程 CI 首次运行待补）。
-- 下一步直接进入 **T1.1 / T1.2**：冻结 schema v1（含关键帧边界与混合覆盖规则），再把 v0 迁移到 v1。并行准备 **D2（Qt 6 安装/许可）** 与 **D5（参考硬件 R1）**；T1.7 前关闭 **D1**。
+- Phase 1 起手 T1.1 / T1.2 已在本地完成：ADR-0003 与 `docs/schema/v1.md` 冻结时间/关键帧/混合/音频时钟契约；`framecore-core` 升级到 schema v1（`priority`/`blend`/`weight`、`cubic_bezier` 缓动、对应校验）；新增 v0→v1 迁移与 CLI `migrate`；固定 v0 样例保留为 `examples/hello/project.v0.json`，`examples/hello/project.json` 升级为 v1。
+- 下一步：**提交并推送仓库**，补录远程 CI 首次运行证据后正式判定 G1（见 `docs/planning/phase-1-g1-record.md` 的阻塞解除步骤）；G1 通过后进入 Phase 2。
 - 当前环境未检测到 Qt 6（初始化时 `qmake` 不在 PATH）；这是 T1.8 的前置准备，不影响 T1.1–T1.7 的运行时/渲染内核工作。
 - 代码、脚本或验收材料中若出现 `std::env::var`、`$env:`、`.env`、`dotenv` 等环境变量配置方式，视为不通过评审。工具链/操作系统自身的环境（如 PATH）不在项目配置范围内。

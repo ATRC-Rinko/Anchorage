@@ -7,6 +7,9 @@
 .idea/
 .vscode/
 *.code-workspace
+/.venv/
+__pycache__/
+*.pyc
 
 # Operating-system noise
 .DS_Store
@@ -16,6 +19,7 @@ Desktop.ini
 # Local runtime output (logs are written relative to the working directory)
 /logs/
 /cache/
+/build/
 *.log
 
 # Local-only config overlays; tracked configuration lives in config/

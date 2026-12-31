@@ -307,6 +307,17 @@ mod tests {
     }
 
     #[test]
+    fn editor_profile_is_an_explicit_config_file() {
+        let config = EngineConfig::parse_str(include_str!("../../../config/editor.toml"))
+            .expect("config/editor.toml must stay valid");
+        assert_eq!(config.schema_version, CURRENT_CONFIG_SCHEMA_VERSION);
+        assert_eq!(config.runtime.target_fps, 60);
+        assert!(config.debug.enabled);
+        assert!(config.debug.show_frame_stats);
+        assert!(config.debug.show_safe_areas);
+    }
+
+    #[test]
     fn partial_config_uses_documented_defaults() {
         let config = EngineConfig::parse_str("schema_version = 1\n").unwrap();
         assert_eq!(config.logging, LoggingConfig::default());

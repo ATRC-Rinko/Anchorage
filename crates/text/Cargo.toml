@@ -1,0 +1,17 @@
+[package]
+name = "framecore-text"
+description = "FrameCore deterministic text clip runtime and typewriter state machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+framecore-core.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

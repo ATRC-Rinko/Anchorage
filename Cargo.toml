@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["apps/*", "crates/*"]
+members = ["apps/cli", "apps/bridge", "crates/*"]
 
 [workspace.package]
 version = "0.1.0"
@@ -9,11 +9,21 @@ rust-version = "1.85"
 
 [workspace.dependencies]
 clap = { version = "4.5", features = ["derive"] }
+fontdue = "0.9"
+framecore-animation = { path = "crates/animation" }
+framecore-asset = { path = "crates/asset" }
 framecore-config = { path = "crates/config" }
 framecore-core = { path = "crates/engine-core" }
+framecore-editor-bridge = { path = "crates/editor-bridge" }
+framecore-render = { path = "crates/render" }
+framecore-runtime = { path = "crates/runtime" }
+framecore-text = { path = "crates/text" }
+png = "0.18"
+pollster = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 toml = "0.8"
+wgpu = { version = "26.0.1", default-features = false, features = ["std", "wgsl", "dx12", "vulkan", "gles"] }
 
 [workspace.lints.rust]
 missing_docs = "warn"

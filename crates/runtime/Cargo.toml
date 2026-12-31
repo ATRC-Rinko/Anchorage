@@ -1,0 +1,19 @@
+[package]
+name = "framecore-runtime"
+description = "FrameCore frame scheduler and deterministic playback state machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+framecore-animation.workspace = true
+framecore-core.workspace = true
+framecore-text.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

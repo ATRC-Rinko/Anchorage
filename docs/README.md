@@ -5,6 +5,24 @@
   - [任务图](planning/task-graph.md)：阶段门、任务依赖、横向轨道、待决策项
   - [各阶段验收成果](planning/acceptance-criteria.md)：验收条目、阈值与证据口径
   - [Phase 0 本地验收记录](planning/phase-0-acceptance-record.md)：已执行的命令、结果与待办
+  - [Phase 1 T1.1/T1.2 本地实现记录](planning/phase-1-t11-t12-record.md)：schema v1 与迁移的验证证据
+  - [Phase 1 T1.3–T1.6 本地实现记录](planning/phase-1-t13-t16-record.md)：调度器、资源、动画、文本与逻辑快照的验证证据
+  - [Phase 1 T1.7 本地实现记录](planning/phase-1-t17-record.md)：wgpu 渲染、色彩/混合与 GPU 测试证据
+  - [Phase 1 T1.8 本地实现记录](planning/phase-1-t18-record.md)：Editor Bridge、Qt 6 预览壳与一致性验证证据
+  - [Phase 1 T1.9 本地实现记录](planning/phase-1-t19-record.md)：验收样本、黄金测试、R1 基线证据
+  - [G1 证据记录](planning/phase-1-g1-record.md)：G1 逐项证据、阻塞项与解除步骤
+  - [R1 基线报告](planning/phase-1-t19-baseline.json)：Release 基线 JSON
 - 架构决策记录（ADR）
   - [ADR-0001：工程初始化与数据模型基线](adr/0001-project-foundation.md)
   - [ADR-0002：运行与调试配置只来自配置文件](adr/0002-file-based-configuration.md)
+  - [ADR-0003：schema v1 的时间语义、关键帧、动画混合与音频时钟契约](adr/0003-time-keyframes-mixing-and-audio-clock.md)
+  - [ADR-0004：Phase 1 GPU 后端策略（wgpu）](adr/0004-gpu-backend-wgpu.md)
+  - [ADR-0005：2D 渲染色彩、预乘 Alpha、坐标与混合语义](adr/0005-render-color-blend-semantics.md)
+  - [ADR-0006：Qt 6 预览壳获取方式、许可与 Editor Bridge v0](adr/0006-qt6-preview-shell.md)
+  - [ADR-0007：桌面参考配置 R1 与性能验收口径](adr/0007-reference-hardware-r1.md)
+- Schema 规范
+  - [Project Schema v1](schema/v1.md)
+- 架构说明
+  - [Phase 1 运行时内核 v0](architecture/runtime-v0.md)
+  - [Phase 1 渲染内核 v0](architecture/render-v0.md)
+  - [Phase 1 预览壳与 Editor Bridge v0](architecture/preview-shell.md)

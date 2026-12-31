@@ -1,0 +1,21 @@
+[package]
+name = "framecore-bridge-bin"
+description = "FrameCore Editor Bridge v0 process (JSON-lines over stdio)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "framecore-bridge"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+framecore-config.workspace = true
+framecore-core.workspace = true
+framecore-editor-bridge.workspace = true
+serde_json.workspace = true

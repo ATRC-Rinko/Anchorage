@@ -1,0 +1,13 @@
+[package]
+name = "framecore-asset"
+description = "FrameCore asset index, content hashing, format validation and async prefetch (v0)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+framecore-core.workspace = true

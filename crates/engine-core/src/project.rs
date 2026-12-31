@@ -1,9 +1,11 @@
-//! Versioned project data model (schema v0 prototype) and validation.
+//! Versioned project data model (schema v1) and validation.
 //!
 //! The model deliberately separates story logic from presentation:
 //! [`StoryGraph`] -> [`StoryNode`] -> [`FrameSequence`] -> [`Frame`] -> [`Track`] -> [`Clip`].
-//! Schema v0 is an initialization skeleton. Phase 1 (T1.1/T1.2) freezes schema v1
-//! and adds migrations; breaking changes bump [`CURRENT_SCHEMA_VERSION`].
+//! Schema v1 freezes the tick time model, half-open clip intervals, keyframe
+//! boundary semantics and deterministic animation mixing rules (see ADR-0003 and
+//! `docs/schema/v1.md`). Breaking changes bump [`CURRENT_SCHEMA_VERSION`] and
+//! require a migration from the previous version.
 
 use std::collections::HashSet;
 use std::fmt;
@@ -15,7 +17,7 @@ use crate::ids::{AssetId, ClipId, FrameId, MarkerId, ProjectId, StoryNodeId, Tra
 use crate::time::{Tick, Timebase};
 
 /// Schema version understood by this build.
-pub const CURRENT_SCHEMA_VERSION: u32 = 0;
+pub const CURRENT_SCHEMA_VERSION: u32 = 1;
 
 /// A FrameCore project: settings, asset library and story graph.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -356,6 +358,32 @@ pub struct AnimationClip {
     pub property: AnimatableProperty,
     /// Keyframes with times relative to this clip's start.
     pub keyframes: Vec<Keyframe>,
+    /// Mixing order; larger values are applied later and therefore win over lower ones.
+    #[serde(default)]
+    pub priority: i32,
+    /// How the sampled value combines with the value produced by earlier clips.
+    #[serde(default)]
+    pub blend: AnimationBlend,
+    /// Blend factor in `0.0..=1.0` used by additive and weighted blending.
+    #[serde(default = "default_unit")]
+    pub weight: f32,
+}
+
+/// How an animation clip combines its sampled value with the current channel value.
+///
+/// Active clips for one target/property are applied in ascending
+/// `(priority, track declaration order, clip declaration order)` order, starting
+/// from the visual clip's base value. See ADR-0003 for the exact formulas.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AnimationBlend {
+    /// Replace the current value with the sampled value.
+    #[default]
+    Override,
+    /// Add `sampled * weight` to the current value.
+    Additive,
+    /// Interpolate from the current value to the sampled value by `weight`.
+    Weighted,
 }
 
 /// A property that can be animated in schema v0.
@@ -387,8 +415,30 @@ pub struct Keyframe {
     pub easing: Easing,
 }
 
+/// Control points of a cubic Bezier easing curve.
+///
+/// The curve runs from `(0, 0)` to `(1, 1)` with control points `(x1, y1)` and
+/// `(x2, y2)`. `x1` and `x2` must lie in `0.0..=1.0` so that the curve is a
+/// function of time; `y1` and `y2` may overshoot and only need to be finite.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CubicBezierParams {
+    /// X coordinate of the first control point, in `0.0..=1.0`.
+    pub x1: f32,
+    /// Y coordinate of the first control point.
+    pub y1: f32,
+    /// X coordinate of the second control point, in `0.0..=1.0`.
+    pub x2: f32,
+    /// Y coordinate of the second control point.
+    pub y2: f32,
+}
+
 /// Easing between two keyframes.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+///
+/// Named easings serialize as plain strings such as `"ease_out"`.
+/// [`Easing::CubicBezier`] serializes as
+/// `{"cubic_bezier":{"x1":0.25,"y1":0.1,"x2":0.25,"y2":1.0}}`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Easing {
     /// Hold the previous value until the next keyframe.
@@ -402,6 +452,8 @@ pub enum Easing {
     EaseOut,
     /// Ease in and out.
     EaseInOut,
+    /// Custom cubic Bezier easing curve.
+    CubicBezier(CubicBezierParams),
 }
 
 /// An audio clip bound to the frame timeline.
@@ -489,7 +541,7 @@ impl Project {
             validator.push(
                 "schema_version",
                 format!(
-                    "unsupported schema version {} (this build expects {})",
+                    "unsupported schema version {} (this build expects {}); older projects can be upgraded with `framecore migrate <input> <output>`",
                     self.schema_version, CURRENT_SCHEMA_VERSION
                 ),
             );
@@ -600,7 +652,11 @@ impl Project {
     }
 }
 
-fn is_safe_relative_asset_path(path: &str) -> bool {
+/// Returns whether `path` is a safe project-relative asset path.
+///
+/// Safe paths are non-empty, use `/` separators only, and consist exclusively of
+/// normal path components (no absolute prefix, no `.` or `..`, no backslashes).
+pub fn is_safe_relative_asset_path(path: &str) -> bool {
     if path.is_empty() || path.contains('\\') {
         return false;
     }
@@ -807,6 +863,12 @@ fn validate_animation(
         );
         return;
     }
+    if !animation.weight.is_finite() || !(0.0..=1.0).contains(&animation.weight) {
+        validator.push(
+            format!("{path}.weight"),
+            "animation weight must be finite and within 0.0..=1.0",
+        );
+    }
 
     let clip_duration = animation.end.get().saturating_sub(animation.start.get());
     let mut previous_at: Option<Tick> = None;
@@ -847,6 +909,38 @@ fn validate_animation(
             validator.push(
                 format!("{keyframe_path}.value"),
                 "scale keyframe values must not be negative",
+            );
+        }
+        validate_easing(validator, &keyframe_path, keyframe.easing);
+    }
+}
+
+fn validate_easing(validator: &mut Validator, keyframe_path: &str, easing: Easing) {
+    if let Easing::CubicBezier(params) = easing {
+        let path = format!("{keyframe_path}.easing");
+        for (name, value) in [
+            ("x1", params.x1),
+            ("y1", params.y1),
+            ("x2", params.x2),
+            ("y2", params.y2),
+        ] {
+            if !value.is_finite() {
+                validator.push(
+                    format!("{path}.{name}"),
+                    "cubic bezier control point must be finite",
+                );
+            }
+        }
+        if !params.x1.is_finite() || !(0.0..=1.0).contains(&params.x1) {
+            validator.push(
+                format!("{path}.x1"),
+                "cubic bezier x1 must be finite and within 0.0..=1.0",
+            );
+        }
+        if !params.x2.is_finite() || !(0.0..=1.0).contains(&params.x2) {
+            validator.push(
+                format!("{path}.x2"),
+                "cubic bezier x2 must be finite and within 0.0..=1.0",
             );
         }
     }

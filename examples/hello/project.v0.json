@@ -1,0 +1,163 @@
+{
+  "schema_version": 0,
+  "id": "project.hello_framecore",
+  "name": "Hello FrameCore",
+  "version": "0.1.0",
+  "settings": {
+    "timebase": {
+      "ticks_per_second": 600,
+      "frames_per_second": 60
+    },
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "assets": [
+    {
+      "id": "asset.bg.classroom",
+      "name": "Classroom",
+      "kind": "image",
+      "path": "assets/backgrounds/classroom.png",
+      "tags": ["background"]
+    },
+    {
+      "id": "asset.char.heroine",
+      "name": "Heroine",
+      "kind": "image",
+      "path": "assets/characters/heroine.png",
+      "tags": ["character"]
+    },
+    {
+      "id": "asset.audio.opening",
+      "name": "Opening Theme",
+      "kind": "audio",
+      "path": "assets/audio/opening.ogg",
+      "tags": ["bgm"]
+    }
+  ],
+  "story": {
+    "entry_node": "node.opening",
+    "nodes": [
+      {
+        "id": "node.opening",
+        "name": "Opening",
+        "sequence": {
+          "frames": [
+            {
+              "id": "frame.heroine_entrance",
+              "name": "角色登场",
+              "duration": 1800,
+              "markers": [
+                {
+                  "id": "marker.dialogue",
+                  "name": "对白开始",
+                  "at": 600
+                }
+              ],
+              "tracks": [
+                {
+                  "id": "track.bg",
+                  "name": "背景",
+                  "kind": "visual",
+                  "clips": [
+                    {
+                      "type": "visual",
+                      "id": "clip.bg",
+                      "asset_id": "asset.bg.classroom",
+                      "start": 0,
+                      "end": 1800,
+                      "layer": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "track.characters",
+                  "name": "角色",
+                  "kind": "visual",
+                  "clips": [
+                    {
+                      "type": "visual",
+                      "id": "clip.heroine",
+                      "asset_id": "asset.char.heroine",
+                      "start": 120,
+                      "end": 1800,
+                      "layer": 10,
+                      "transform": {
+                        "x": 0.0,
+                        "y": 40.0,
+                        "scale_x": 1.0,
+                        "scale_y": 1.0,
+                        "rotation_degrees": 0.0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "track.character_entrance",
+                  "name": "登场淡入",
+                  "kind": "animation",
+                  "clips": [
+                    {
+                      "type": "animation",
+                      "id": "clip.heroine_fade",
+                      "target": "clip.heroine",
+                      "property": "opacity",
+                      "start": 120,
+                      "end": 480,
+                      "keyframes": [
+                        {
+                          "at": 0,
+                          "value": 0.0,
+                          "easing": "ease_out"
+                        },
+                        {
+                          "at": 360,
+                          "value": 1.0,
+                          "easing": "linear"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "track.text",
+                  "name": "文本",
+                  "kind": "text",
+                  "clips": [
+                    {
+                      "type": "text",
+                      "id": "clip.dialogue",
+                      "start": 600,
+                      "end": 1500,
+                      "speaker": "heroine",
+                      "content": "你终于来了。",
+                      "chars_per_second": 12.0
+                    }
+                  ]
+                },
+                {
+                  "id": "track.bgm",
+                  "name": "BGM",
+                  "kind": "audio",
+                  "clips": [
+                    {
+                      "type": "audio",
+                      "id": "clip.bgm",
+                      "asset_id": "asset.audio.opening",
+                      "start": 0,
+                      "end": 1800,
+                      "volume": 0.6,
+                      "looped": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "edges": []
+  }
+}

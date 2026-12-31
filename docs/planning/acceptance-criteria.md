@@ -1,7 +1,7 @@
 # FrameCore 各阶段验收成果
 
 > 配套任务图：[task-graph.md](./task-graph.md)；设计依据：[framecore-galgame-engine-design.md](../../framecore-galgame-engine-design.md)。
-> 基线日期：2026-12-30；状态：Phase 0 本地已验收，Phase 1–6 待执行。
+> 基线日期：2026-12-30；状态：Phase 0 本地已验收；**Phase 1 T1.1–T1.9 本地全部完成（G1 待远程 CI 首跑证据与正式验收）**；Phase 2–6 待执行。
 
 ## 0. 验收规则（所有阶段适用）
 

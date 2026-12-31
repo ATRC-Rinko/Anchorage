@@ -1,0 +1,22 @@
+[package]
+name = "framecore-editor-bridge"
+description = "FrameCore Editor Bridge v0: controlled JSON-lines bridge between the shared runtime and preview shells"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+framecore-asset.workspace = true
+framecore-config.workspace = true
+framecore-core.workspace = true
+framecore-render.workspace = true
+framecore-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+png.workspace = true

@@ -1,0 +1,23 @@
+[package]
+name = "framecore-render"
+description = "FrameCore 2D GPU rendering v0: RenderBackend abstraction and wgpu headless backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+fontdue.workspace = true
+framecore-core.workspace = true
+framecore-runtime.workspace = true
+png.workspace = true
+pollster.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+framecore-asset.workspace = true
+serde.workspace = true
+serde_json.workspace = true

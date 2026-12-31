@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "id": "project.acceptance_phase1",
+  "name": "Phase 1 Acceptance Demo",
+  "version": "0.1.0",
+  "settings": {
+    "timebase": {
+      "ticks_per_second": 600,
+      "frames_per_second": 60
+    },
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "assets": [
+    {
+      "id": "asset.bg.classroom",
+      "name": "Classroom",
+      "kind": "image",
+      "path": "assets/backgrounds/classroom.png",
+      "tags": ["background"]
+    },
+    {
+      "id": "asset.char.heroine",
+      "name": "Heroine",
+      "kind": "image",
+      "path": "assets/characters/heroine.png",
+      "tags": ["character"]
+    },
+    {
+      "id": "asset.char.classmate",
+      "name": "Classmate",
+      "kind": "image",
+      "path": "assets/characters/classmate.png",
+      "tags": ["character"]
+    },
+    {
+      "id": "asset.cg.flashback",
+      "name": "Flashback Frame",
+      "kind": "image",
+      "path": "assets/cg/flashback_frame.png",
+      "tags": ["cg", "ui"]
+    }
+  ],
+  "story": {
+    "entry_node": "node.acceptance",
+    "nodes": [
+      {
+        "id": "node.acceptance",
+        "name": "Acceptance Sequence",
+        "sequence": {
+          "frames": [
+            {
+              "id": "frame.acceptance_main",
+              "name": "验收主场景",
+              "duration": 1200,
+              "markers": [
+                {
+                  "id": "marker.dialogue_start",
+                  "name": "对白开始",
+                  "at": 500
+                },
+                {
+                  "id": "marker.cg_start",
+                  "name": "回忆画面开始",
+                  "at": 800
+                },
+                {
+                  "id": "marker.cg_end",
+                  "name": "回忆画面结束",
+                  "at": 1000
+                }
+              ],
+              "tracks": [
+                {
+                  "id": "track.bg",
+                  "name": "背景",
+                  "kind": "visual",
+                  "clips": [
+                    {
+                      "type": "visual",
+                      "id": "clip.bg",
+                      "asset_id": "asset.bg.classroom",
+                      "start": 0,
+                      "end": 1200,
+                      "layer": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "track.characters",
+                  "name": "角色",
+                  "kind": "visual",
+                  "clips": [
+                    {
+                      "type": "visual",
+                      "id": "clip.heroine",
+                      "asset_id": "asset.char.heroine",
+                      "start": 100,
+                      "end": 1200,
+                      "layer": 10,
+                      "transform": {
+                        "x": -260.0,
+                        "y": 40.0,
+                        "scale_x": 1.0,
+                        "scale_y": 1.0,
+                        "rotation_degrees": 0.0
+                      }
+                    },
+                    {
+                      "type": "visual",
+                      "id": "clip.classmate",
+                      "asset_id": "asset.char.classmate",
+                      "start": 400,
+                      "end": 1200,
+                      "layer": 11,
+                      "transform": {
+                        "x": 280.0,
+                        "y": 40.0,
+                        "scale_x": 1.0,
+                        "scale_y": 1.0,
+                        "rotation_degrees": 0.0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "track.cg",
+                  "name": "CG/UI",
+                  "kind": "visual",
+                  "clips": [
+                    {
+                      "type": "visual",
+                      "id": "clip.flashback",
+                      "asset_id": "asset.cg.flashback",
+                      "start": 800,
+                      "end": 1000,
+                      "layer": 20
+                    }
+                  ]
+                },
+                {
+                  "id": "track.anim.heroine",
+                  "name": " heroine 动画",
+                  "kind": "animation",
+                  "clips": [
+                    {
+                      "type": "animation",
+                      "id": "clip.heroine.fade",
+                      "target": "clip.heroine",
+                      "property": "opacity",
+                      "start": 100,
+                      "end": 400,
+                      "keyframes": [
+                        { "at": 0, "value": 0.0, "easing": "ease_out" },
+                        { "at": 300, "value": 1.0, "easing": "linear" }
+                      ],
+                      "priority": 0,
+                      "blend": "override",
+                      "weight": 1.0
+                    },
+                    {
+                      "type": "animation",
+                      "id": "clip.heroine.breathe",
+                      "target": "clip.heroine",
+                      "property": "y",
+                      "start": 400,
+                      "end": 1200,
+                      "keyframes": [
+                        { "at": 0, "value": -6.0, "easing": "ease_in_out" },
+                        { "at": 300, "value": 6.0, "easing": "ease_in_out" },
+                        { "at": 600, "value": -6.0, "easing": "ease_in_out" },
+                        { "at": 800, "value": 6.0, "easing": "ease_in_out" }
+                      ],
+                      "priority": 1,
+                      "blend": "additive",
+                      "weight": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "track.anim.classmate",
+                  "name": "classmate 动画",
+                  "kind": "animation",
+                  "clips": [
+                    {
+                      "type": "animation",
+                      "id": "clip.classmate.slide",
+                      "target": "clip.classmate",
+                      "property": "x",
+                      "start": 400,
+                      "end": 700,
+                      "keyframes": [
+                        { "at": 0, "value": -20.0, "easing": "ease_in_out" },
+                        { "at": 300, "value": 280.0, "easing": "linear" }
+                      ],
+                      "priority": 0,
+                      "blend": "override",
+                      "weight": 1.0
+                    },
+                    {
+                      "type": "animation",
+                      "id": "clip.classmate.sway",
+                      "target": "clip.classmate",
+                      "property": "rotation_degrees",
+                      "start": 400,
+                      "end": 800,
+                      "keyframes": [
+                        { "at": 0, "value": 4.0, "easing": { "cubic_bezier": { "x1": 0.25, "y1": 0.1, "x2": 0.25, "y2": 1.0 } } }
+                      ],
+                      "priority": 0,
+                      "blend": "override",
+                      "weight": 1.0
+                    }
+                  ]
+                },
+                {
+                  "id": "track.anim.cg",
+                  "name": "CG 动画",
+                  "kind": "animation",
+                  "clips": [
+                    {
+                      "type": "animation",
+                      "id": "clip.flashback.fade_in",
+                      "target": "clip.flashback",
+                      "property": "opacity",
+                      "start": 800,
+                      "end": 900,
+                      "keyframes": [
+                        { "at": 0, "value": 0.0, "easing": "linear" },
+                        { "at": 100, "value": 0.6, "easing": "step" }
+                      ],
+                      "priority": 0,
+                      "blend": "weighted",
+                      "weight": 1.0
+                    },
+                    {
+                      "type": "animation",
+                      "id": "clip.flashback.fade_out",
+                      "target": "clip.flashback",
+                      "property": "opacity",
+                      "start": 900,
+                      "end": 1000,
+                      "keyframes": [
+                        { "at": 0, "value": 0.6, "easing": "linear" },
+                        { "at": 100, "value": 0.0, "easing": "linear" }
+                      ],
+                      "priority": 1,
+                      "blend": "override",
+                      "weight": 1.0
+                    }
+                  ]
+                },
+                {
+                  "id": "track.text",
+                  "name": "文本",
+                  "kind": "text",
+                  "clips": [
+                    {
+                      "type": "text",
+                      "id": "clip.narration",
+                      "start": 0,
+                      "end": 400,
+                      "content": "放学后的教室，只剩下我们两个人。",
+                      "chars_per_second": 15.0
+                    },
+                    {
+                      "type": "text",
+                      "id": "clip.dialogue",
+                      "start": 500,
+                      "end": 1100,
+                      "speaker": "heroine",
+                      "content": "你好，同学！Hello, World!",
+                      "chars_per_second": 20.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "edges": []
+  }
+}

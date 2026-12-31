@@ -1,0 +1,26 @@
+{
+  "adapter": "NVIDIA GeForce RTX 5080 (Vulkan)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "iterations": 240,
+  "warmup_iterations": 48,
+  "device_creation_ms": 611.4051,
+  "asset_load_ms": 110.9153,
+  "first_render_ms": 27.2153,
+  "steady_mean_ms": 21.803318749999992,
+  "steady_p50_ms": 21.7593,
+  "steady_p95_ms": 23.3301,
+  "steady_min_ms": 19.7852,
+  "steady_max_ms": 28.141,
+  "steady_fps_mean": 45.864577382285,
+  "_meta": {
+    "date": "2026-12-31",
+    "build": "Release (cargo build --release -p framecore-render --example render_baseline)",
+    "command": "target/release/examples/render_baseline.exe --project examples/acceptance/project.json --frame frame.acceptance_main --root examples/acceptance --font assets/fonts/ZCOOLQingKeHuangYou-Regular.ttf --iterations 240",
+    "frame": "frame.acceptance_main (tick 850: 4 visuals + 1 typing text)",
+    "note": "steady-state timing includes a full 1920x1080 GPU->CPU readback per render; this is a comparison baseline only, not a Phase 1 performance gate",
+    "reference": "docs/adr/0007-reference-hardware-r1.md"
+  }
+}
