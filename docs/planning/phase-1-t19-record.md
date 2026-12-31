@@ -2,7 +2,7 @@
 
 - 日期：2026-12-31
 - 范围：T1.9（真实素材验收样本、黄金逻辑快照、GPU 像素黄金测试（R1）、基线采集与 G1 验收材料准备）
-- 提交：工作区改动，尚未提交（提交 SHA 待补）
+- 提交：731fd9060503540364e7c1893d6dd30a3c6958fb（Phase 1 主体提交；本记录以单独提交加入）
 - 所用配置文件：`config/framecore.toml`（未使用任何环境变量开关）
 - 参考配置：[ADR-0007](../adr/0007-reference-hardware-r1.md)（R1 = NVIDIA RTX 5080 + Vulkan + NVIDIA 32.0.16.2124，Windows 11 build 26200，Ryzen 9 9950X3D，32GB）
 - 构建：黄金/快照/交互测试使用 test profile；基线使用 Release

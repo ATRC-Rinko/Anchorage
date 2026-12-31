@@ -2,7 +2,7 @@
 
 - 日期：2026-12-31
 - 范围：T1.1（契约 ADR + schema v1 文档）、T1.2（v1 模型、校验、v0→v1 迁移、测试与示例）
-- 提交：工作区改动，尚未提交（提交 SHA 待补）
+- 提交：731fd9060503540364e7c1893d6dd30a3c6958fb（Phase 1 主体提交；本记录以单独提交加入）
 - 所用配置文件：`config/framecore.toml`（未使用任何环境变量开关）
 - 环境：Windows；`x86_64-pc-windows-msvc`；rustc 1.100.0；Cargo 1.100.0
 - 构建：默认 test/dev profile（本任务不声明性能指标）
